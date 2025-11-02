@@ -1,0 +1,8 @@
+{
+  "network": "Yandex",
+  "app_id": "TEST_YANDEX_APP_ID",
+  "banner_block_id": "R-M-DEMO-320x50",
+  "interstitial_block_id": "R-M-DEMO-interstitial",
+  "rewarded_block_id": "R-M-DEMO-rewarded",
+  "test_mode": true
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="100%" height="100%" fill="#121212"/>
+  <circle cx="512" cy="300" r="200" fill="#3B82F6"/>
+  <text x="512" y="320" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="220" text-anchor="middle" fill="#FFFFFF">🎬</text>
+  <text x="512" y="600" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="84" text-anchor="middle" fill="#FFFFFF">Что посмотреть</text>
+  <text x="512" y="680" font-family="Inter, Arial, sans-serif" font-weight="400" font-size="40" text-anchor="middle" fill="#BFBFBF">Подбор фильмов по настроению</text>
+</svg>

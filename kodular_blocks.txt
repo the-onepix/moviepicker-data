@@ -1,0 +1,34 @@
+KODULAR BLOCKS GUIDE - WhatToWatch (human-readable)
+
+SCREEN: SplashScreen
+- Clock.Timer -> open another screen 'MainScreen'
+
+SCREEN: MainScreen
+- ButtonStart.Click -> open another screen 'FilterScreen'
+- On Initialize: if TinyDB.GetValue('movies_installed') is empty -> call Web.Get (raw GitHub URL)
+
+SCREEN: FilterScreen
+- SpinnerMood.AfterPicking -> set global mood
+- SpinnerGenre.AfterPicking -> set global genre
+- SpinnerPace.AfterPicking -> set global pace
+- ButtonFind.Click -> open 'ResultScreen' and call ComputeResults
+
+PROCEDURE: ComputeResults
+- Load movies from TinyDB 'movies_db'
+- For each movie: compute score by matching genre/mood/pace
+- Append matches to list with score
+- Sort list desc by score
+- Set ListView.Elements to top 20 movie titles
+
+SCREEN: ResultScreen
+- ListView.AfterPicking -> open 'DetailScreen' with movie index
+- Show banner ad on initialize if TinyDB 'ads_disabled' != true
+- Interstitial: show every N opens
+
+SCREEN: SupportScreen
+- ButtonBuy.Click -> call RuStoreBilling.Purchase('remove_ads')
+- On Purchase.Success -> TinyDB.StoreValue('ads_disabled', true) and hide banner
+
+WEB: Web.GotText
+- JSONTextDecode -> store movies array in TinyDB 'movies_db' and set 'movies_installed' = true
+
