@@ -6,7 +6,7 @@ IMPORTANT: Insert your Kinopoisk API key into API_KEY variable before running.
 """
 import requests, time, json, argparse, os, subprocess, sys
 
-API_KEY = "0BGZWKS-F2X4XTZ-NM8J31Z-HHEKVKN"  # <<< INSERT YOUR KEY HERE
+API_KEY = ""  # <<< INSERT YOUR KEY HERE
 API_BASE = 'https://api.kinopoisk.dev/v1.3/movie'  # endpoint used by kinopoisk.dev wrapper
 HEADERS = {'X-API-KEY': API_KEY}
 
