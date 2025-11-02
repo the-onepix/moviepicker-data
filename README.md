@@ -1,18 +1,20 @@
-# WhatToWatch (Что посмотреть) — RuStore-ready package
+# 🎬 Что посмотреть — Автоматическое обновление базы фильмов
 
-This package contains everything to run the mobile app locally and publish to RuStore.
+Этот пакет предназначен для репозитория **the-onepix/moviepicker-data** и позволяет автоматически обновлять базу фильмов `movies.json` каждые 48 часов.
 
-Files:
-- auto_updater.py  -> insert your Kinopoisk API key and run to generate movies.json
-- movies.json      -> sample stub (10 movies)
-- logo_what_to_watch.svg, splash_logo.svg -> SVG assets
-- kodular_blocks.txt -> human-readable Kodular blocks guide
-- instruction.md    -> step-by-step
-- ads_config.json, billing_config.json
-- privacy_policy.html
+## 🚀 Как запустить автообновление
 
-Quick start:
-1. Insert your Kinopoisk API key into auto_updater.py
-2. Ensure your local repo points to https://github.com/the-onepix/moviepicker-data
-3. Run: python3 auto_updater.py --out movies.json --count 5000 --push
-4. Import project into Kodular and set Web URL to raw GitHub movies.json
+1. Открой GitHub → Settings → Secrets → Actions → **New repository secret**
+2. Добавь:
+   - Name: `KINOPOISK_API_KEY`
+   - Value: `0BGZWKS-F2X4XTZ-NM8J31Z-HHEKVKN`
+3. Залей в корень:
+   - `auto_updater.py`
+   - `.github/workflows/update_movies.yml`
+   - `movies.json`
+4. Запусти вручную через **Actions → Auto Update Movies → Run workflow**.
+
+Результат будет доступен по ссылке:
+`https://raw.githubusercontent.com/the-onepix/moviepicker-data/main/movies.json`
+
+_Собрано 02.11.2025_
